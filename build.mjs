@@ -51,6 +51,7 @@ ${LANGS.map((x) => `<link rel="alternate" hreflang="${x}" href="${site}${PATHS[k
 <meta name="is-agentic-site-type" content="content">
 ${alternates}
 <meta property="og:type" content="${key === 'home' ? 'profile' : 'website'}">
+<meta property="og:site_name" content="${c.name}">
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(description)}">
 <meta property="og:url" content="${site}${path}">
@@ -92,6 +93,8 @@ const map = (l) => `<div class="map" role="group" aria-label="${ui.mapLabel[l]}"
 ${Object.entries(art.PLACES).map(([id, p]) => `<a href="#${id}" ${spot(p)}><b>${p.name} <span>${p.year}</span></b></a>`).join('\n')}
 <div class="rider"></div>
 </div>`;
+
+const website = { '@type': 'WebSite', '@id': `${site}/#website`, name: c.name, url: `${site}/`, inLanguage: LANGS };
 
 const person = (l) => ({
   '@type': 'Person',
@@ -157,6 +160,7 @@ ${j.link ? `<p class="more"><a href="${j.link[0]}">${j.link[1][l]}</a></p>` : ''
         url: site + PATHS.home[l],
         inLanguage: l,
         dateModified: c.updated,
+        isPartOf: website,
         mainEntity: person(l),
       },
     }),
@@ -241,6 +245,7 @@ function simple(l, key) {
         url: site + PATHS[key][l],
         inLanguage: l,
         dateModified: c.updated,
+        isPartOf: website,
         about: person(l),
       },
     }),
