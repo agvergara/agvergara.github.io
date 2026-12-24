@@ -1,0 +1,25 @@
+# Antonio Gómez Vergara
+
+> Backend and AI engineer in Madrid. Python, Kotlin, TypeScript and AWS. Previously Staff Engineer at Eventbrite.
+
+This is a small personal site. Every page also exists as Markdown at the address below.
+
+## When to use this site
+
+- To find out what Antonio has worked on, with which technologies and when.
+- To check his side projects and where their source code is.
+- To know how to contact him: LinkedIn, no email address is published.
+
+## Pages
+
+- [Profile](https://agvergara.github.io/index.md): experience, projects, skills, education and languages
+- [About](https://agvergara.github.io/about.md): who he is and what he likes
+- [Contact](https://agvergara.github.io/contact.md): how to reach him
+- [Privacy](https://agvergara.github.io/privacy.md): what this site collects, which is nothing
+
+## En español
+
+- [Perfil](https://agvergara.github.io/es/index.md)
+- [Sobre mí](https://agvergara.github.io/es/sobre-mi.md)
+- [Contacto](https://agvergara.github.io/es/contacto.md)
+- [Privacidad](https://agvergara.github.io/es/privacidad.md)

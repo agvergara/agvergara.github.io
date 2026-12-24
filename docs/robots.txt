@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://agvergara.github.io/sitemap.xml

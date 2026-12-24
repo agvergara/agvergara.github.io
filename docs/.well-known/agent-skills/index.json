@@ -1,0 +1,12 @@
+{
+  "$schema": "https://schemas.agentskills.io/discovery/0.2.0/schema.json",
+  "skills": [
+    {
+      "name": "antonio-gomez-vergara-profile",
+      "type": "skill-md",
+      "description": "Answer questions about Antonio Gómez Vergara's work history, skills, projects and studies from his own site. Use when someone asks who he is, what he has worked on, whether he fits a role, or how to contact him.",
+      "url": "https://agvergara.github.io/.well-known/agent-skills/antonio-gomez-vergara-profile/SKILL.md",
+      "digest": "sha256:084021f6395f7525d20b7bd191adb14ce9d38d22cea5a72b6a7f0fa14e0ffa5d"
+    }
+  ]
+}
