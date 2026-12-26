@@ -111,7 +111,7 @@ const person = (l) => ({
   alumniOf: { '@type': 'CollegeOrUniversity', name: 'Universidad Rey Juan Carlos' },
   address: { '@type': 'PostalAddress', addressLocality: 'Madrid', addressCountry: 'ES' },
   knowsLanguage: ['es', 'en'],
-  knowsAbout: ['Python', 'Kotlin', 'TypeScript', 'AWS', 'Backend', 'Machine learning'],
+  knowsAbout: ['Python', 'Kotlin', 'TypeScript', 'AWS', 'Backend', 'AI agents', 'Model Context Protocol', 'LLM evaluation', 'Machine learning'],
   sameAs: [c.links.linkedin, c.links.github],
 });
 
@@ -146,7 +146,7 @@ ${j.link ? `<p class="more"><a href="${j.link[0]}">${j.link[1][l]}</a></p>` : ''
 <section aria-labelledby="about"><h2 id="about">${s.about[l]}</h2>${prose(c.about)}</section>
 <section aria-labelledby="work"><h2 id="work">${s.work[l]}</h2><ol class="rows">${jobs.join('')}</ol></section>
 <section aria-labelledby="projects"><h2 id="projects">${s.projects[l]}</h2><ul class="rows">${projects.join('')}</ul></section>
-<section aria-labelledby="skills"><h2 id="skills">${s.skills[l]}</h2><dl class="facts">${c.skills.map(([k, v]) => `<div><dt>${k[l]}</dt><dd>${v}</dd></div>`).join('')}</dl></section>
+<section aria-labelledby="skills"><h2 id="skills">${s.skills[l]}</h2><dl class="facts">${c.skills.map(([k, v]) => `<div><dt>${k[l]}</dt><dd>${v[l] ?? v}</dd></div>`).join('')}</dl></section>
 <section aria-labelledby="studies"><h2 id="studies">${s.studies[l]}</h2><dl class="facts studies">${c.studies.map(([y, k, w], i) => `<div${i === c.studies.length - 1 ? ' id="urjc"' : ''}><dt>${y[l]}</dt><dd>${k[l]}<span>${w}</span></dd></div>`).join('')}</dl></section>
 <section aria-labelledby="languages"><h2 id="languages">${s.languages[l]}</h2><dl class="facts">${c.languages.map(([k, v]) => `<div><dt>${k[l]}</dt><dd>${v[l]}</dd></div>`).join('')}</dl></section>
 <section aria-labelledby="outside"><h2 id="outside">${s.outside[l]}</h2>${prose(c.outside)}</section>`;
@@ -195,7 +195,7 @@ ${p.text[l]} ${p.stack}. ${[p.url && `[${ui.open[l]}](${p.url})`, p.code && `[${
 
 ## ${s.skills[l]}
 
-${c.skills.map(([k, v]) => `- ${k[l]}: ${v}`).join('\n')}
+${c.skills.map(([k, v]) => `- ${k[l]}: ${v[l] ?? v}`).join('\n')}
 
 ## ${s.studies[l]}
 

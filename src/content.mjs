@@ -202,6 +202,15 @@ export const projects = [
 export const skills = [
   [t('Languages', 'Lenguajes'), 'Python, Kotlin, TypeScript, SQL'],
   [t('Backend', 'Backend'), 'Django, Node.js, gRPC, Redis, PostgreSQL, MySQL, DynamoDB'],
+  [t('AI models', 'Modelos de IA'), 'Claude, ChatGPT, Gemini'],
+  [
+    t('Agents', 'Agentes'),
+    t(
+      'Claude Code (skills, hooks, subagents), building MCP servers, OpenAI Agents SDK, PydanticAI',
+      'Claude Code (skills, hooks, subagentes), desarrollo de servidores MCP, OpenAI Agents SDK, PydanticAI',
+    ),
+  ],
+  [t('Evals and guardrails', 'Evals y guardrails'), 'Langfuse, Jev, LLM as a judge'],
   [t('Cloud', 'Nube'), 'AWS, CDK, Lambda, ElastiCache, Docker'],
   [t('Keeping it up', 'Que no se caiga'), 'Datadog, CloudWatch, Splunk, Sentry'],
   [t('Front and mobile', 'Front y móvil'), 'React, Jetpack Compose'],

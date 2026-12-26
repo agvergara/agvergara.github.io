@@ -96,6 +96,9 @@ Dos redes recurrentes que escriben. Una aprendió de la Biblia y la otra, de let
 
 - Lenguajes: Python, Kotlin, TypeScript, SQL
 - Backend: Django, Node.js, gRPC, Redis, PostgreSQL, MySQL, DynamoDB
+- Modelos de IA: Claude, ChatGPT, Gemini
+- Agentes: Claude Code (skills, hooks, subagentes), desarrollo de servidores MCP, OpenAI Agents SDK, PydanticAI
+- Evals y guardrails: Langfuse, Jev, LLM as a judge
 - Nube: AWS, CDK, Lambda, ElastiCache, Docker
 - Que no se caiga: Datadog, CloudWatch, Splunk, Sentry
 - Front y móvil: React, Jetpack Compose
