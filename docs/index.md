@@ -97,10 +97,10 @@ Two recurrent networks that write. One learnt from the Bible, the other from reg
 - Languages: Python, Kotlin, TypeScript, SQL
 - Backend: Django, Node.js, gRPC, Redis, PostgreSQL, MySQL, DynamoDB
 - AI models: Claude, ChatGPT, Gemini
-- Agents: Claude Code (skills, hooks, subagents), building MCP servers, OpenAI Agents SDK, PydanticAI
-- Evals and guardrails: Langfuse, Jev, LLM as a judge
+- Agents: Claude Code (skills, hooks, subagents), building MCP servers, LangGraph, OpenAI Agents SDK, PydanticAI
+- Evals and guardrails: Jev, LLM as a judge
 - Cloud: AWS, CDK, Lambda, ElastiCache, Docker
-- Keeping it up: Datadog, CloudWatch, Splunk, Sentry
+- Keeping it up: Datadog, CloudWatch, Splunk, Sentry, and Langfuse for LLMs
 - Front and mobile: React, Jetpack Compose
 - Machine learning: Keras, TensorFlow
 

@@ -206,13 +206,13 @@ export const skills = [
   [
     t('Agents', 'Agentes'),
     t(
-      'Claude Code (skills, hooks, subagents), building MCP servers, OpenAI Agents SDK, PydanticAI',
-      'Claude Code (skills, hooks, subagentes), desarrollo de servidores MCP, OpenAI Agents SDK, PydanticAI',
+      'Claude Code (skills, hooks, subagents), building MCP servers, LangGraph, OpenAI Agents SDK, PydanticAI',
+      'Claude Code (skills, hooks, subagentes), desarrollo de servidores MCP, LangGraph, OpenAI Agents SDK, PydanticAI',
     ),
   ],
-  [t('Evals and guardrails', 'Evals y guardrails'), 'Langfuse, Jev, LLM as a judge'],
+  [t('Evals and guardrails', 'Evals y guardrails'), 'Jev, LLM as a judge'],
   [t('Cloud', 'Nube'), 'AWS, CDK, Lambda, ElastiCache, Docker'],
-  [t('Keeping it up', 'Que no se caiga'), 'Datadog, CloudWatch, Splunk, Sentry'],
+  [t('Keeping it up', 'Que no se caiga'), t('Datadog, CloudWatch, Splunk, Sentry, and Langfuse for LLMs', 'Datadog, CloudWatch, Splunk, Sentry y Langfuse para los LLM')],
   [t('Front and mobile', 'Front y móvil'), 'React, Jetpack Compose'],
   [t('Machine learning', 'Machine learning'), 'Keras, TensorFlow'],
 ];
