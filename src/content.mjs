@@ -122,8 +122,8 @@ export const jobs = [
         'Tech lead de proyectos entre equipos: los llevé de un problema difuso a un diseño técnico, y de ahí a producción.',
       ),
       t(
-        'Mentored two mobile engineers, and both were promoted.',
-        'Fui mentor de dos ingenieros de móvil, y los dos ascendieron.',
+        'Mentored two engineers on the mobile team, and both were promoted.',
+        'Fui mentor de dos ingenieros del equipo de mobile, y los dos ascendieron.',
       ),
       t(
         'Owned four services and worked through two company-wide language changes: Python to Kotlin, then Kotlin to TypeScript.',

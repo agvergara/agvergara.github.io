@@ -43,7 +43,7 @@ De Software Engineer I a Staff Software Engineer. 2020 a 2026.
 - Engineer I (2020), Engineer II (2021), Senior (2022), Staff (2024)
 - Lideré la reconstrucción de Guestlists, la función con la que los organizadores invitan a gente a sus eventos: de código obsoleto a servicio independiente. Siete meses coordinando el trabajo entre cinco equipos, desde el backend hasta React y Android.
 - Tech lead de proyectos entre equipos: los llevé de un problema difuso a un diseño técnico, y de ahí a producción.
-- Fui mentor de dos ingenieros de móvil, y los dos ascendieron.
+- Fui mentor de dos ingenieros del equipo de mobile, y los dos ascendieron.
 - Llevé cuatro servicios y viví dos cambios de lenguaje de toda la empresa: de Python a Kotlin y de Kotlin a TypeScript.
 - Modernicé lo que había debajo y lo mantuve en marcha: AWS CDK, de PySOA a gRPC, Redis de servidores propios a ElastiCache, alertas en Datadog y CloudWatch, y mis noches de guardia.
 
