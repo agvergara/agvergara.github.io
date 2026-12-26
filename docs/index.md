@@ -1,5 +1,5 @@
 ---
-title: "Antonio Gómez Vergara, Senior Software Engineer"
+title: "Antonio Gómez Vergara | Senior Backend & AI Engineer"
 description: "Backend and AI engineer in Madrid. Python, Kotlin, TypeScript and AWS. Previously Staff Engineer at Eventbrite."
 url: https://agvergara.github.io/
 lang: en
@@ -8,20 +8,21 @@ updated: 2026-12-26
 
 # Antonio Gómez Vergara
 
-Senior Software Engineer at Reveni. Madrid, Spain.
+Senior Software Engineer at Reveni. Previously Staff Engineer at Eventbrite. Madrid, Spain.
 
-Backend and AI engineer. I turn non-deterministic models into software you can rely on.
+Backend and AI engineer. I put AI agents into production, with the guardrails and traces that make them safe to trust.
 
-- [LinkedIn](https://www.linkedin.com/in/antoniogvergara/)
-- [GitHub](https://github.com/agvergara)
+- **~50%** of backend pull requests approved by the guardrails I built at Reveni
+- **20 h → <1 h** to the first approval
+- **5 teams** in the seven-month rebuild I led at Eventbrite
+
+[Message me on LinkedIn](https://www.linkedin.com/in/antoniogvergara/) · [GitHub](https://github.com/agvergara)
 
 ## About me
 
-I build backend services and the AWS infrastructure under them. At Eventbrite I went from Software Engineer I to Staff in four years, leading projects across teams from the first vague problem to the rollout. Since October 2026 I work on backend and AI at Reveni.
+I trained as a telecommunications engineer and started out writing software for testing satellites. Machine learning got in through curiosity and never left.
 
-I trained as a telecommunications engineer, so I started out in networks and in software for testing satellites. Machine learning got in through curiosity and never left.
-
-These days the model is the easy part. What hooks me is the harness around it: just enough context, tools with scoped permissions, evals that catch regressions and traces that explain why something failed. That is where an agent stops being a demo.
+These days the model is the easy part. What hooks me is the harness around it: just enough context, tools with scoped permissions and evals that catch regressions. That is where an agent stops being a demo.
 
 ## Experience
 
@@ -29,10 +30,10 @@ These days the model is the easy part. What hooks me is the harness around it: j
 
 Senior Software Engineer. Oct 2026 to now.
 
-- Backend and AI engineering at a fintech for online shop returns.
-- Code review guardrails in Soporti, Reveni’s open source AI assistant: Jev, a judge model with a confidence threshold, answers risk questions about each pull request and clears the low-risk ones.
-- So much for the review bottleneck: as of 26 December 2026, two weeks after going live, they approve close to 50% of backend pull requests. The first approval has gone from around 20 hours to under 1.
-- Spec-driven development with Claude Code: subagents that plan, code, test and review in parallel, with quality gates and a human in the loop.
+- The guardrails I built approve close to 50% of backend pull requests, and the first approval has gone from around 20 hours to under 1. Measured on 26 December 2026, with their first two weeks of data.
+- I built [the auto-approval of pull requests](https://github.com/reveni-io/soporti/pull/282) in Soporti, Reveni’s open source AI assistant. Jev, a model by TypeSafe, answers the risk questions about each change. If it is not confident enough, there is no approval.
+- Spec-driven development with Claude Code: first the spec, then the agents write and test the code, and I get the last word.
+- All of it at a fintech that handles returns for online shops.
 - [See Soporti on GitHub](https://github.com/reveni-io/soporti)
 
 ### Eventbrite
@@ -40,11 +41,11 @@ Senior Software Engineer. Oct 2026 to now.
 Software Engineer I to Staff Software Engineer. 2020 to 2026.
 
 - Engineer I (2020), Engineer II (2021), Senior (2022), Staff (2024)
-- Tech lead on large projects across teams: technical design, delivery and talking to everyone involved.
-- Led the rebuild of a deprecated feature for organisers as an independent service, and carried it through to React and Android.
-- Took the services I owned through two company-wide stack changes: Python to Kotlin, then Kotlin to TypeScript.
-- Infrastructure as code with AWS CDK, a move from PySOA to gRPC, and Redis from our own servers to ElastiCache.
-- Dashboards and alerts in Datadog and CloudWatch, and my share of on-call nights.
+- Led the rebuild of Guestlists, the feature organisers use to invite people to their events, from deprecated code to an independent service. Seven months, coordinating the work across five teams, from the backend to React and Android.
+- Tech lead on projects across teams: I took them from a vague problem to a technical design, and from there to production.
+- Mentored two mobile engineers, and both were promoted.
+- Owned four services and worked through two company-wide language changes: Python to Kotlin, then Kotlin to TypeScript.
+- Modernised what was underneath and kept it running: AWS CDK, PySOA to gRPC, Redis from our own servers to ElastiCache, alerts in Datadog and CloudWatch, and my share of on-call nights.
 
 ### Deloitte
 
@@ -70,52 +71,40 @@ SDN Developer, internship. May to Sep 2017.
 
 ### Rodada
 
-Group rides, by motorbike or by car. You pick a route, share the link and see everyone on the same map. Voice and the phone apps are on their way. TypeScript, React, MapLibre, Supabase. [Open the app](https://somosrodada.github.io).
+Group rides, by motorbike or by car. You pick a route, share the link and see everyone on the same map. Voice and the phone apps are on their way. The routes in the catalogue are worked out beforehand on my computer and stored with their turns, so opening one never waits for a routing server. TypeScript, React, MapLibre, Supabase. [Open the app](https://somosrodada.github.io).
 
 ### Affordo
 
-Can I afford this? And if not, when? It turns a price into hours of your own working life, and nothing you type leaves the browser. TypeScript. [Open the app](https://affordo-delta.vercel.app). [Source code](https://github.com/agvergara/affordo).
-
-### Dungeon Soundboard
-
-Sword clashes, dragon roars and tavern chatter for D&D nights, one tap away on Android. Kotlin, Jetpack Compose. [Source code](https://github.com/agvergara/DungeonSoundboard).
+Can I afford this? And if not, when? It turns a price into hours of your own working life, and nothing you type leaves the browser. The maths lives in a TypeScript engine that never imports React, so I can test it with no screen involved. TypeScript. [Open the app](https://affordo-delta.vercel.app). [Source code](https://github.com/agvergara/affordo).
 
 ### BikeBot
 
-I wanted a 125 and had no wish to check the listings every day. This does it every eight hours and tells me on Telegram. TypeScript, AWS CDK, DynamoDB. [Source code](https://github.com/agvergara/BikeBot).
+I wanted a 125 and had no wish to check the listings every day. This does it every eight hours and tells me on Telegram. It only saves, and only speaks up, when a bike is new or its price has changed. TypeScript, AWS CDK, DynamoDB. [Source code](https://github.com/agvergara/BikeBot).
 
-### FlatScraper
+### More projects
 
-The same idea back in 2023, but to find a flat. Python, AWS Lambda. [Source code](https://github.com/agvergara/FlatScraper).
-
-### RNN Text Generator
-
-Two recurrent networks that write. One learnt from the Bible, the other from reggaeton lyrics. Python, Keras. [Source code](https://github.com/agvergara/RNN_Text_Generator).
+- [Dungeon Soundboard](https://github.com/agvergara/DungeonSoundboard): Sword clashes, dragon roars and tavern chatter for D&D nights, one tap away on Android. Kotlin, Jetpack Compose.
+- [FlatScraper](https://github.com/agvergara/FlatScraper): The idea behind BikeBot, but back in 2023 and to find a flat. Python, AWS Lambda.
+- [RNN Text Generator](https://github.com/agvergara/RNN_Text_Generator): Two recurrent networks that write. One learnt from the Bible, the other from reggaeton lyrics. Python, Keras.
 
 ## What I use
 
 - Languages: Python, Kotlin, TypeScript, SQL
 - Backend: Django, Node.js, gRPC, Redis, PostgreSQL, MySQL, DynamoDB
-- AI models: Claude, ChatGPT, Gemini
 - Agents: Claude Code (skills, hooks, subagents), building MCP servers, LangGraph, OpenAI Agents SDK, PydanticAI
-- Evals and guardrails: Jev, LLM as a judge
+- Evals and guardrails: Jev (TypeSafe), LLM as a judge
+- AI models: Claude, ChatGPT, Gemini
 - Cloud: AWS, CDK, Lambda, ElastiCache, Docker
 - Keeping it up: Datadog, CloudWatch, Splunk, Sentry, and Langfuse for LLMs
 - Front and mobile: React, Jetpack Compose
 - Machine learning: Keras, TensorFlow
 
-## Education
+## Education and languages
 
 - 2026: AWS Certified Solutions Architect, Associate, Amazon Web Services
-- 2019: Postgraduate course in soft skills, Universidad Francisco de Vitoria
 - 2019: Deep Learning Specialization, Coursera
-- 2019: MongoDB Basics and Data Modeling, MongoDB University
 - 2012 to 2018: BSc in Telecommunications Systems Engineering, Universidad Rey Juan Carlos
-
-## Languages
-
-- Spanish: native
-- English: professional
+- Languages: Spanish (native) and English (professional)
 
 ## Outside work
 

@@ -10,10 +10,13 @@ export const links = {
 };
 
 export const intro = {
-  role: t('Senior Software Engineer at Reveni', 'Senior Software Engineer en Reveni'),
+  role: t(
+    'Senior Software Engineer at Reveni. Previously Staff Engineer at Eventbrite.',
+    'Senior Software Engineer en Reveni. Antes, Staff Engineer en Eventbrite.',
+  ),
   lead: t(
-    'Backend and AI engineer. I turn non-deterministic models into software you can rely on.',
-    'Ingeniero backend y de IA. Convierto modelos no deterministas en software del que te puedes fiar.',
+    'Backend and AI engineer. I put AI agents into production, with the guardrails and traces that make them safe to trust.',
+    'Ingeniero backend y de IA. Llevo agentes de IA a producción, con los guardrails y las trazas que hacen falta para fiarse de ellos.',
   ),
   description: t(
     'Backend and AI engineer in Madrid. Python, Kotlin, TypeScript and AWS. Previously Staff Engineer at Eventbrite.',
@@ -21,6 +24,34 @@ export const intro = {
   ),
   place: t('Madrid, Spain', 'Madrid, España'),
 };
+
+export const figures = [
+  {
+    job: 'reveni',
+    value: t('~50%', '~50 %'),
+    text: t(
+      'of backend pull requests approved by the guardrails I built at Reveni',
+      'de las PR de backend las aprueban los guardrails que construí en Reveni',
+    ),
+  },
+  { job: 'reveni', value: t('20 h → <1 h', '20 h → <1 h'), text: t('to the first approval', 'hasta la primera aprobación') },
+  {
+    job: 'eventbrite',
+    value: t('5 teams', '5 equipos'),
+    text: t('in the seven-month rebuild I led at Eventbrite', 'en la reconstrucción de siete meses que lideré en Eventbrite'),
+  },
+];
+
+export const aboutHome = [
+  t(
+    'I trained as a telecommunications engineer and started out writing software for testing satellites. Machine learning got in through curiosity and never left.',
+    'Soy ingeniero de telecomunicación y empecé haciendo software para probar satélites. El machine learning entró por curiosidad y ya no se fue.',
+  ),
+  t(
+    'These days the model is the easy part. What hooks me is the harness around it: just enough context, tools with scoped permissions and evals that catch regressions. That is where an agent stops being a demo.',
+    'Hoy el modelo es la parte fácil. Lo que me engancha es el harness que lleva alrededor: el contexto justo, tools con permisos acotados y evals que cazan regresiones. Ahí es donde un agente deja de ser una demo.',
+  ),
+];
 
 export const about = [
   t(
@@ -51,18 +82,21 @@ export const jobs = [
     role: t('Senior Software Engineer', 'Senior Software Engineer'),
     dates: t('Oct 2026 to now', 'Oct 2026, hasta hoy'),
     points: [
-      t('Backend and AI engineering at a fintech for online shop returns.', 'Backend e IA en una fintech de devoluciones para tiendas online.'),
       t(
-        'Code review guardrails in Soporti, Reveni’s open source AI assistant: Jev, a judge model with a confidence threshold, answers risk questions about each pull request and clears the low-risk ones.',
-        'Guardrails para la revisión de código en Soporti, el asistente de IA open source de Reveni: Jev, un modelo juez con umbral de confianza, contesta preguntas de riesgo sobre cada PR y da el visto bueno a las que no tienen peligro.',
+        'The guardrails I built approve close to 50% of backend pull requests, and the first approval has gone from around 20 hours to under 1. Measured on 26 December 2026, with their first two weeks of data.',
+        'Los guardrails que construí aprueban cerca del 50 % de las PR de backend, y la primera aprobación ha pasado de unas 20 horas a menos de 1. Medido el 26 de diciembre de 2026, con sus dos primeras semanas de datos.',
       ),
       t(
-        'So much for the review bottleneck: as of 26 December 2026, two weeks after going live, they approve close to 50% of backend pull requests. The first approval has gone from around 20 hours to under 1.',
-        'Adiós al cuello de botella de las revisiones: a 26 de diciembre de 2026, a las dos semanas de activarlos, aprueban cerca del 50 % de las PR de backend. La primera aprobación ha pasado de unas 20 horas a menos de 1.',
+        'I built [the auto-approval of pull requests](https://github.com/reveni-io/soporti/pull/282) in Soporti, Reveni’s open source AI assistant. Jev, a model by TypeSafe, answers the risk questions about each change. If it is not confident enough, there is no approval.',
+        'Construí [la autoaprobación de PR](https://github.com/reveni-io/soporti/pull/282) en Soporti, el asistente de IA open source de Reveni. Las preguntas de riesgo sobre cada cambio las contesta Jev, un modelo de TypeSafe. Si no lo tiene lo bastante claro, no se aprueba.',
       ),
       t(
-        'Spec-driven development with Claude Code: subagents that plan, code, test and review in parallel, with quality gates and a human in the loop.',
-        'Desarrollo spec-driven con Claude Code: subagentes que planifican, programan, prueban y revisan en paralelo, con quality gates y human in the loop.',
+        'Spec-driven development with Claude Code: first the spec, then the agents write and test the code, and I get the last word.',
+        'Spec-driven development con Claude Code: primero la spec, luego los agentes programan y prueban, y la última palabra es mía.',
+      ),
+      t(
+        'All of it at a fintech that handles returns for online shops.',
+        'Todo esto, en una fintech de devoluciones para tiendas online.',
       ),
     ],
     link: ['https://github.com/reveni-io/soporti', t('See Soporti on GitHub', 'Ver Soporti en GitHub')],
@@ -80,24 +114,24 @@ export const jobs = [
     ],
     points: [
       t(
-        'Tech lead on large projects across teams: technical design, delivery and talking to everyone involved.',
-        'Tech lead de proyectos grandes entre equipos: diseño técnico, entrega y hablar con todas las partes.',
+        'Led the rebuild of Guestlists, the feature organisers use to invite people to their events, from deprecated code to an independent service. Seven months, coordinating the work across five teams, from the backend to React and Android.',
+        'Lideré la reconstrucción de Guestlists, la función con la que los organizadores invitan a gente a sus eventos: de código obsoleto a servicio independiente. Siete meses coordinando el trabajo entre cinco equipos, desde el backend hasta React y Android.',
       ),
       t(
-        'Led the rebuild of a deprecated feature for organisers as an independent service, and carried it through to React and Android.',
-        'Lideré la reconstrucción de una función obsoleta para organizadores como servicio independiente, y la llevé hasta React y Android.',
+        'Tech lead on projects across teams: I took them from a vague problem to a technical design, and from there to production.',
+        'Tech lead de proyectos entre equipos: los llevé de un problema difuso a un diseño técnico, y de ahí a producción.',
       ),
       t(
-        'Took the services I owned through two company-wide stack changes: Python to Kotlin, then Kotlin to TypeScript.',
-        'Llevé mis servicios por dos cambios de lenguaje de toda la empresa: de Python a Kotlin y de Kotlin a TypeScript.',
+        'Mentored two mobile engineers, and both were promoted.',
+        'Fui mentor de dos ingenieros de móvil, y los dos ascendieron.',
       ),
       t(
-        'Infrastructure as code with AWS CDK, a move from PySOA to gRPC, and Redis from our own servers to ElastiCache.',
-        'Infraestructura como código con AWS CDK, paso de PySOA a gRPC, y Redis de servidores propios a ElastiCache.',
+        'Owned four services and worked through two company-wide language changes: Python to Kotlin, then Kotlin to TypeScript.',
+        'Llevé cuatro servicios y viví dos cambios de lenguaje de toda la empresa: de Python a Kotlin y de Kotlin a TypeScript.',
       ),
       t(
-        'Dashboards and alerts in Datadog and CloudWatch, and my share of on-call nights.',
-        'Paneles y alertas en Datadog y CloudWatch, y mis noches de guardia.',
+        'Modernised what was underneath and kept it running: AWS CDK, PySOA to gRPC, Redis from our own servers to ElastiCache, alerts in Datadog and CloudWatch, and my share of on-call nights.',
+        'Modernicé lo que había debajo y lo mantuve en marcha: AWS CDK, de PySOA a gRPC, Redis de servidores propios a ElastiCache, alertas en Datadog y CloudWatch, y mis noches de guardia.',
       ),
     ],
   },
@@ -153,6 +187,10 @@ export const projects = [
       'Group rides, by motorbike or by car. You pick a route, share the link and see everyone on the same map. Voice and the phone apps are on their way.',
       'Rutas en grupo, en moto o en coche. Eliges una ruta, pasas el enlace y os veis todos en el mismo mapa. La voz y las apps para el móvil están en camino.',
     ),
+    decision: t(
+      'The routes in the catalogue are worked out beforehand on my computer and stored with their turns, so opening one never waits for a routing server.',
+      'Las rutas del catálogo se calculan antes en mi ordenador y se guardan con sus giros, así que abrir una no espera a ningún servidor de rutas.',
+    ),
   },
   {
     name: 'Affordo',
@@ -163,14 +201,9 @@ export const projects = [
       'Can I afford this? And if not, when? It turns a price into hours of your own working life, and nothing you type leaves the browser.',
       '¿Me lo puedo permitir? Y si no, ¿cuándo? Convierte un precio en horas de tu propio trabajo, y nada de lo que escribes sale del navegador.',
     ),
-  },
-  {
-    name: 'Dungeon Soundboard',
-    code: 'https://github.com/agvergara/DungeonSoundboard',
-    stack: 'Kotlin, Jetpack Compose',
-    text: t(
-      'Sword clashes, dragon roars and tavern chatter for D&D nights, one tap away on Android.',
-      'Espadazos, rugidos de dragón y ruido de taberna para las partidas de D&D, a un toque en Android.',
+    decision: t(
+      'The maths lives in a TypeScript engine that never imports React, so I can test it with no screen involved.',
+      'Las cuentas viven en un motor de TypeScript que nunca importa React, así que se prueban sin pantalla de por medio.',
     ),
   },
   {
@@ -181,12 +214,28 @@ export const projects = [
       'I wanted a 125 and had no wish to check the listings every day. This does it every eight hours and tells me on Telegram.',
       'Quería una 125 y no me apetecía mirar los anuncios cada día. Esto los mira cada ocho horas y me avisa por Telegram.',
     ),
+    decision: t(
+      'It only saves, and only speaks up, when a bike is new or its price has changed.',
+      'Solo guarda, y solo avisa, si la moto es nueva o ha cambiado de precio.',
+    ),
+  },
+];
+
+export const moreProjects = [
+  {
+    name: 'Dungeon Soundboard',
+    code: 'https://github.com/agvergara/DungeonSoundboard',
+    stack: 'Kotlin, Jetpack Compose',
+    text: t(
+      'Sword clashes, dragon roars and tavern chatter for D&D nights, one tap away on Android.',
+      'Espadazos, rugidos de dragón y ruido de taberna para las partidas de D&D, a un toque en Android.',
+    ),
   },
   {
     name: 'FlatScraper',
     code: 'https://github.com/agvergara/FlatScraper',
     stack: 'Python, AWS Lambda',
-    text: t('The same idea back in 2023, but to find a flat.', 'La misma idea, en 2023, pero para encontrar piso.'),
+    text: t('The idea behind BikeBot, but back in 2023 and to find a flat.', 'La idea de BikeBot, pero en 2023 y para encontrar piso.'),
   },
   {
     name: 'RNN Text Generator',
@@ -202,7 +251,6 @@ export const projects = [
 export const skills = [
   [t('Languages', 'Lenguajes'), 'Python, Kotlin, TypeScript, SQL'],
   [t('Backend', 'Backend'), 'Django, Node.js, gRPC, Redis, PostgreSQL, MySQL, DynamoDB'],
-  [t('AI models', 'Modelos de IA'), 'Claude, ChatGPT, Gemini'],
   [
     t('Agents', 'Agentes'),
     t(
@@ -210,7 +258,8 @@ export const skills = [
       'Claude Code (skills, hooks, subagentes), desarrollo de servidores MCP, LangGraph, OpenAI Agents SDK, PydanticAI',
     ),
   ],
-  [t('Evals and guardrails', 'Evals y guardrails'), 'Jev, LLM as a judge'],
+  [t('Evals and guardrails', 'Evals y guardrails'), 'Jev (TypeSafe), LLM as a judge'],
+  [t('AI models', 'Modelos de IA'), 'Claude, ChatGPT, Gemini'],
   [t('Cloud', 'Nube'), 'AWS, CDK, Lambda, ElastiCache, Docker'],
   [t('Keeping it up', 'Que no se caiga'), t('Datadog, CloudWatch, Splunk, Sentry, and Langfuse for LLMs', 'Datadog, CloudWatch, Splunk, Sentry y Langfuse para los LLM')],
   [t('Front and mobile', 'Front y móvil'), 'React, Jetpack Compose'],
@@ -219,20 +268,16 @@ export const skills = [
 
 export const studies = [
   [t('2026', '2026'), t('AWS Certified Solutions Architect, Associate', 'AWS Certified Solutions Architect, Associate'), 'Amazon Web Services'],
-  [t('2019', '2019'), t('Postgraduate course in soft skills', 'Posgrado en habilidades interpersonales'), 'Universidad Francisco de Vitoria'],
   [t('2019', '2019'), t('Deep Learning Specialization', 'Especialización en deep learning'), 'Coursera'],
-  [t('2019', '2019'), t('MongoDB Basics and Data Modeling', 'MongoDB: fundamentos y modelado de datos'), 'MongoDB University'],
   [
     t('2012 to 2018', '2012 a 2018'),
     t('BSc in Telecommunications Systems Engineering', 'Grado en Ingeniería en Sistemas de Telecomunicación'),
     'Universidad Rey Juan Carlos',
+    'urjc',
   ],
 ];
 
-export const languages = [
-  [t('Spanish', 'Español'), t('native', 'nativo')],
-  [t('English', 'Inglés'), t('professional', 'profesional')],
-];
+export const languages = t('Spanish (native) and English (professional)', 'Español (nativo) e inglés (profesional)');
 
 export const ui = {
   sections: {
@@ -240,7 +285,8 @@ export const ui = {
     work: t('Experience', 'Experiencia'),
     projects: t('Projects', 'Proyectos'),
     skills: t('What I use', 'Con qué trabajo'),
-    studies: t('Education', 'Formación'),
+    more: t('More projects', 'Más proyectos'),
+    studies: t('Education and languages', 'Formación e idiomas'),
     languages: t('Languages', 'Idiomas'),
     outside: t('Outside work', 'Fuera del trabajo'),
   },
@@ -253,6 +299,7 @@ export const ui = {
   skip: t('Skip to content', 'Saltar al contenido'),
   open: t('Open the app', 'Abrir la app'),
   code: t('Source code', 'Código'),
+  write: t('Message me on LinkedIn', 'Escríbeme por LinkedIn'),
   other: t('Español', 'English'),
   home: t('Home', 'Inicio'),
   dark: t('Dark mode', 'Modo oscuro'),
@@ -272,16 +319,16 @@ export const pages = {
     title: t('Contact', 'Contacto'),
     body: [
       t(
-        'The best way to reach me is [LinkedIn](https://www.linkedin.com/in/antoniogvergara/). Send me a message there, in Spanish or in English, and tell me what it is about in the first line.',
-        'Lo mejor es escribirme por [LinkedIn](https://www.linkedin.com/in/antoniogvergara/). Mándame un mensaje, en español o en inglés, y cuéntame en la primera línea de qué va.',
+        'I like talking about backend, AI platforms and agents in production. If you are into any of that too, tell me about it, in English or in Spanish.',
+        'Me gusta hablar de backend, de plataformas de IA y de agentes en producción. Si tú también andas con algo de eso, cuéntamelo, en español o en inglés.',
       ),
       t(
-        'If it is about one of my projects, such as a bug, an idea or a question about how something works, open an issue in its repository on [GitHub](https://github.com/agvergara). That way the answer helps the next person too.',
-        'Si es sobre uno de mis proyectos, como un fallo, una idea o una duda de cómo funciona algo, abre una incidencia en su repositorio de [GitHub](https://github.com/agvergara). Así la respuesta le sirve también a quien venga después.',
+        '[Message me on LinkedIn](https://www.linkedin.com/in/antoniogvergara/)',
+        '[Escríbeme por LinkedIn](https://www.linkedin.com/in/antoniogvergara/)',
       ),
       t(
-        'I live in Madrid, so I answer on Central European Time. There is no form here and no email address on purpose: both fill up with spam, and the two places above already work.',
-        'Vivo en Madrid, así que contesto en horario peninsular. Aquí no hay formulario ni correo a propósito: los dos se llenan de spam, y los dos sitios de arriba ya funcionan.',
+        'I answer on Madrid time. If you have found a bug in one of my projects or have an idea for it, open an issue in its repository on [GitHub](https://github.com/agvergara).',
+        'Contesto en horario de Madrid. Si has encontrado un fallo en uno de mis proyectos o tienes una idea, abre una issue en su repositorio de [GitHub](https://github.com/agvergara).',
       ),
     ],
   },

@@ -17,6 +17,10 @@ const theme = readFileSync('src/theme.js', 'utf8');
 
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
 const rich = (s) => esc(s).replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2">$1</a>');
+const para = (s) => {
+  const button = s.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
+  return button ? `<p class="links"><a class="main" href="${button[2]}">${esc(button[1])}</a></p>` : `<p>${rich(s)}</p>`;
+};
 const file = (path) => (path.endsWith('/') ? `${path}index.html` : `${path}.html`);
 const md = (path) => (path.endsWith('/') ? `${path}index.md` : `${path}.md`);
 
@@ -121,14 +125,14 @@ function home(l) {
 <p class="side-note">${j.dates[l]}</p>
 <div><div class="who">${view(j.id)}<div><h3>${j.company}</h3><p>${j.role[l]}</p></div></div>
 ${j.steps ? `<ol class="track">${j.steps.map(([y, s]) => `<li><span>${y}</span>${s}</li>`).join('')}</ol>` : ''}
-<ul>${j.points.map((p) => `<li>${esc(p[l])}</li>`).join('')}</ul>
+<ul>${j.points.map((p) => `<li>${rich(p[l])}</li>`).join('')}</ul>
 ${j.link ? `<p class="more"><a href="${j.link[0]}">${j.link[1][l]}</a></p>` : ''}</div>
 </li>`,
   );
   const projects = c.projects.map(
     (p) => `<li class="row plain">
 <p class="side-note">${p.stack}</p>
-<div><h3>${p.name}</h3><p class="prose">${esc(p.text[l])}</p>
+<div><h3>${p.name}</h3><div class="prose"><p>${esc(p.text[l])}</p><p>${esc(p.decision[l])}</p></div>
 <p class="more">${p.url ? `<a href="${p.url}" aria-label="${ui.open[l]}: ${p.name}">${ui.open[l]}</a>` : ''}${p.code ? `<a href="${p.code}" aria-label="${ui.code[l]}: ${p.name}">${ui.code[l]}</a>` : ''}</p></div>
 </li>`,
   );
@@ -137,20 +141,21 @@ ${j.link ? `<p class="more"><a href="${j.link[0]}">${j.link[1][l]}</a></p>` : ''
   const body = `<div class="hero">
 <div>
 <h1>${c.name}</h1>
-<p class="role">${c.intro.role[l]}. ${c.intro.place[l]}.</p>
+<p class="role">${c.intro.role[l]} ${c.intro.place[l]}.</p>
 <p class="lead">${c.intro.lead[l]}</p>
-<ul class="links"><li><a href="${c.links.linkedin}">LinkedIn</a></li><li><a href="${c.links.github}">GitHub</a></li></ul>
+<ul class="links"><li><a class="main" href="${c.links.linkedin}">${ui.write[l]}</a></li><li><a href="${c.links.github}">GitHub</a></li></ul>
 </div>
+<ul class="figures">${c.figures.map((f) => `<li><a href="#${f.job}"><b>${esc(f.value[l]).replace('→', '<i>→</i>')}</b> <span>${f.text[l]}</span></a></li>`).join('')}</ul>
 <figure>${map(l)}<figcaption>${ui.map[l]}</figcaption></figure>
 </div>
-<section aria-labelledby="about"><h2 id="about">${s.about[l]}</h2>${prose(c.about)}</section>
+<section aria-labelledby="about"><h2 id="about">${s.about[l]}</h2>${prose(c.aboutHome)}</section>
 <section aria-labelledby="work"><h2 id="work">${s.work[l]}</h2><ol class="rows">${jobs.join('')}</ol></section>
-<section aria-labelledby="projects"><h2 id="projects">${s.projects[l]}</h2><ul class="rows">${projects.join('')}</ul></section>
+<section aria-labelledby="projects"><h2 id="projects">${s.projects[l]}</h2><ul class="rows">${projects.join('')}</ul>
+<h3 class="more-title">${s.more[l]}</h3><dl class="facts">${c.moreProjects.map((p) => `<div><dt><a href="${p.code}" aria-label="${ui.code[l]}: ${p.name}">${p.name}</a></dt><dd>${esc(p.text[l])}<span>${p.stack}</span></dd></div>`).join('')}</dl></section>
 <section aria-labelledby="skills"><h2 id="skills">${s.skills[l]}</h2><dl class="facts">${c.skills.map(([k, v]) => `<div><dt>${k[l]}</dt><dd>${v[l] ?? v}</dd></div>`).join('')}</dl></section>
-<section aria-labelledby="studies"><h2 id="studies">${s.studies[l]}</h2><dl class="facts studies">${c.studies.map(([y, k, w], i) => `<div${i === c.studies.length - 1 ? ' id="urjc"' : ''}><dt>${y[l]}</dt><dd>${k[l]}<span>${w}</span></dd></div>`).join('')}</dl></section>
-<section aria-labelledby="languages"><h2 id="languages">${s.languages[l]}</h2><dl class="facts">${c.languages.map(([k, v]) => `<div><dt>${k[l]}</dt><dd>${v[l]}</dd></div>`).join('')}</dl></section>
+<section aria-labelledby="studies"><h2 id="studies">${s.studies[l]}</h2><dl class="facts studies">${c.studies.map(([y, k, w, id]) => `<div${id ? ` id="${id}"` : ''}><dt>${y[l]}</dt><dd>${k[l]}<span>${w}</span></dd></div>`).join('')}<div id="languages"><dt>${s.languages[l]}</dt><dd>${c.languages[l]}</dd></div></dl></section>
 <section aria-labelledby="outside"><h2 id="outside">${s.outside[l]}</h2>${prose(c.outside)}</section>`;
-  const title = `${c.name}, Senior Software Engineer`;
+  const title = `${c.name} | Senior Backend & AI Engineer`;
   write(
     file(PATHS.home[l]).slice(1),
     layout(l, 'home', {
@@ -168,16 +173,17 @@ ${j.link ? `<p class="more"><a href="${j.link[0]}">${j.link[1][l]}</a></p>` : ''
       },
     }),
   );
-  markdown(l, 'home', title, c.intro.description[l], `${c.intro.role[l]}. ${c.intro.place[l]}.
+  markdown(l, 'home', title, c.intro.description[l], `${c.intro.role[l]} ${c.intro.place[l]}.
 
 ${c.intro.lead[l]}
 
-- [LinkedIn](${c.links.linkedin})
-- [GitHub](${c.links.github})
+${c.figures.map((f) => `- **${f.value[l]}** ${f.text[l]}`).join('\n')}
+
+[${ui.write[l]}](${c.links.linkedin}) · [GitHub](${c.links.github})
 
 ## ${s.about[l]}
 
-${c.about.map((p) => p[l]).join('\n\n')}
+${c.aboutHome.map((p) => p[l]).join('\n\n')}
 
 ## ${s.work[l]}
 
@@ -191,7 +197,11 @@ ${[...(j.steps ? [j.steps.map(([y, x]) => `${x} (${y})`).join(', ')] : []), ...j
 
 ${c.projects.map((p) => `### ${p.name}
 
-${p.text[l]} ${p.stack}. ${[p.url && `[${ui.open[l]}](${p.url})`, p.code && `[${ui.code[l]}](${p.code})`].filter(Boolean).join('. ')}.`).join('\n\n')}
+${p.text[l]} ${p.decision[l]} ${p.stack}. ${[p.url && `[${ui.open[l]}](${p.url})`, p.code && `[${ui.code[l]}](${p.code})`].filter(Boolean).join('. ')}.`).join('\n\n')}
+
+### ${s.more[l]}
+
+${c.moreProjects.map((p) => `- [${p.name}](${p.code}): ${p.text[l]} ${p.stack}.`).join('\n')}
 
 ## ${s.skills[l]}
 
@@ -200,10 +210,7 @@ ${c.skills.map(([k, v]) => `- ${k[l]}: ${v[l] ?? v}`).join('\n')}
 ## ${s.studies[l]}
 
 ${c.studies.map(([y, k, w]) => `- ${y[l]}: ${k[l]}, ${w}`).join('\n')}
-
-## ${s.languages[l]}
-
-${c.languages.map(([k, v]) => `- ${k[l]}: ${v[l]}`).join('\n')}
+- ${s.languages[l]}: ${c.languages[l]}
 
 ## ${s.outside[l]}
 
@@ -240,7 +247,7 @@ function simple(l, key) {
     layout(l, key, {
       title,
       description,
-      body: `<article class="page"><h1>${page.title[l]}</h1><div class="prose">${page.body.map((p) => `<p>${rich(p[l])}</p>`).join('')}</div><p class="after"><a href="${PATHS.home[l]}">${ui.back[l]}</a></p></article>`,
+      body: `<article class="page"><h1>${page.title[l]}</h1><div class="prose">${page.body.map((p) => para(p[l])).join('')}</div><p class="after"><a href="${PATHS.home[l]}">${ui.back[l]}</a></p></article>`,
       data: {
         '@context': 'https://schema.org',
         '@type': { about: 'AboutPage', contact: 'ContactPage', privacy: 'WebPage' }[key],
