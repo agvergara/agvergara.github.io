@@ -57,8 +57,8 @@ export const jobs = [
         'Guardrails para la revisión de código en Soporti, el asistente de IA open source de Reveni: Jev, un modelo juez con umbral de confianza, contesta preguntas de riesgo sobre cada PR y da el visto bueno a las que no tienen peligro.',
       ),
       t(
-        'So much for the review bottleneck: within weeks of going live they were approving close to half of the backend pull requests, and the first approval now tends to come in minutes, not the next day.',
-        'Adiós al cuello de botella de las revisiones: a las pocas semanas de activarlos ya aprobaban cerca de la mitad de las PR de backend, y la primera aprobación suele llegar en minutos y no al día siguiente.',
+        'So much for the review bottleneck: as of 26 December 2026, two weeks after going live, they approve close to 50% of backend pull requests. The first approval has gone from around 20 hours to under 1.',
+        'Adiós al cuello de botella de las revisiones: a 26 de diciembre de 2026, a las dos semanas de activarlos, aprueban cerca del 50 % de las PR de backend. La primera aprobación ha pasado de unas 20 horas a menos de 1.',
       ),
       t(
         'Spec-driven development with Claude Code: subagents that plan, code, test and review in parallel, with quality gates and a human in the loop.',

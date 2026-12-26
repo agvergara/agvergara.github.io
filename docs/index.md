@@ -31,7 +31,7 @@ Senior Software Engineer. Oct 2026 to now.
 
 - Backend and AI engineering at a fintech for online shop returns.
 - Code review guardrails in Soporti, Reveni’s open source AI assistant: Jev, a judge model with a confidence threshold, answers risk questions about each pull request and clears the low-risk ones.
-- So much for the review bottleneck: within weeks of going live they were approving close to half of the backend pull requests, and the first approval now tends to come in minutes, not the next day.
+- So much for the review bottleneck: as of 26 December 2026, two weeks after going live, they approve close to 50% of backend pull requests. The first approval has gone from around 20 hours to under 1.
 - Spec-driven development with Claude Code: subagents that plan, code, test and review in parallel, with quality gates and a human in the loop.
 - [See Soporti on GitHub](https://github.com/reveni-io/soporti)
 

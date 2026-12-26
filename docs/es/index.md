@@ -31,7 +31,7 @@ Senior Software Engineer. Oct 2026, hasta hoy.
 
 - Backend e IA en una fintech de devoluciones para tiendas online.
 - Guardrails para la revisión de código en Soporti, el asistente de IA open source de Reveni: Jev, un modelo juez con umbral de confianza, contesta preguntas de riesgo sobre cada PR y da el visto bueno a las que no tienen peligro.
-- Adiós al cuello de botella de las revisiones: a las pocas semanas de activarlos ya aprobaban cerca de la mitad de las PR de backend, y la primera aprobación suele llegar en minutos y no al día siguiente.
+- Adiós al cuello de botella de las revisiones: a 26 de diciembre de 2026, a las dos semanas de activarlos, aprueban cerca del 50 % de las PR de backend. La primera aprobación ha pasado de unas 20 horas a menos de 1.
 - Desarrollo spec-driven con Claude Code: subagentes que planifican, programan, prueban y revisan en paralelo, con quality gates y human in the loop.
 - [Ver Soporti en GitHub](https://github.com/reveni-io/soporti)
 
