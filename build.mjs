@@ -14,6 +14,9 @@ const PATHS = {
 };
 const { site, ui } = c;
 const theme = readFileSync('src/theme.js', 'utf8');
+const css = readFileSync('src/style.css', 'utf8');
+// Browsers keep the old styles for ten minutes: a new address makes them load the ones of this version.
+const version = createHash('sha256').update(css).digest('hex').slice(0, 8);
 
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
 const rich = (s) => esc(s).replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2">$1</a>');
@@ -72,7 +75,7 @@ ${alternates}
 <link rel="icon" href="/icon.png" type="image/png">
 <link rel="preload" href="/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/jersey10.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/style.css?v=${version}">
 ${data ? `<script type="application/ld+json">${JSON.stringify(data)}</script>` : ''}
 </head>
 <body>
@@ -356,7 +359,6 @@ write('map-night.png', world.png(art.night));
 write('rider.png', art.rider().png(art.day));
 write('icon.png', art.icon().png(art.day, 16));
 write('sky.png', art.sky().png(art.day));
-const css = readFileSync('src/style.css', 'utf8');
 write('style.css', css.replace(/:root\[data-theme='dark'\] \{[^}]+\}/, (dark) => `${dark}\n\n@media (prefers-color-scheme: dark) {\n${dark.replace("[data-theme='dark']", ':not([data-theme])')}\n}`));
 for (const f of ['archivo.woff2', 'jersey10.woff2', 'jersey20.woff2', 'fonts-LICENSE.txt', 'og-en.png', 'og-es.png']) copyFileSync(`src/${f}`, `${OUT}/${f}`);
 console.log(`${written.length} files in ${OUT}/`);
