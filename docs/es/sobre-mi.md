@@ -3,7 +3,7 @@ title: "Sobre mí | Antonio Gómez Vergara"
 description: "Hago servicios de backend y la infraestructura de AWS que llevan debajo. En Eventbrite pasé de Software Engineer I a Staff en cuatro años, llevando…"
 url: https://agvergara.github.io/es/sobre-mi
 lang: es
-updated: 2026-12-24
+updated: 2026-12-26
 ---
 
 # Sobre mí

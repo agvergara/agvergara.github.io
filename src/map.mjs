@@ -241,6 +241,18 @@ export function rider() {
 
 export const icon = () => new Canvas(12, 12).art(0, 1, FRONT.slice(0, 9), RIDER);
 
+/** El interruptor de día y noche: arriba, el sol; abajo, la luna. */
+export function sky() {
+  const c = new Canvas(26, 28);
+  c.rect(0, 0, 26, 14, 'glass').rect(0, 12, 26, 2, 'grass').rect(0, 14, 26, 14, 'blueDark').rect(0, 26, 26, 2, 'leafDark');
+  c.oval(7, 6, 3.2, 3.2, 'gold').rect(5, 4, 2, 2, 'goldLight');
+  for (const [x, y] of [[7, 1], [7, 11], [2, 6], [12, 6], [3, 2], [11, 2], [3, 10], [11, 10]]) c.px(x, y, 'goldDark');
+  c.rect(16, 6, 8, 2, 'white').rect(18, 4, 4, 2, 'white').rect(16, 8, 8, 1, 'rockLight');
+  c.oval(18, 20, 4, 4, 'cream').oval(20, 18.5, 3.2, 3.2, 'blueDark');
+  for (const [x, y] of [[3, 17], [8, 21], [5, 23], [11, 16], [24, 24]]) c.px(x, y, 'white');
+  return c;
+}
+
 export const WIDTH = 320;
 export const HEIGHT = 256;
 export const ROAD = [[-6, 86], [296, 86], [296, 150], [22, 150], [22, 227], [326, 227]];

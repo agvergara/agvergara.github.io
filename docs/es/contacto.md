@@ -3,7 +3,7 @@ title: "Contacto | Antonio Gómez Vergara"
 description: "Lo mejor es escribirme por LinkedIn. Mándame un mensaje, en español o en inglés, y cuéntame en la primera línea de qué va."
 url: https://agvergara.github.io/es/contacto
 lang: es
-updated: 2026-12-24
+updated: 2026-12-26
 ---
 
 # Contacto

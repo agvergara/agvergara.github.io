@@ -3,7 +3,7 @@ title: "About | Antonio Gómez Vergara"
 description: "I build backend services and the AWS infrastructure under them. At Eventbrite I went from Software Engineer I to Staff in four years, leading projects…"
 url: https://agvergara.github.io/about
 lang: en
-updated: 2026-12-24
+updated: 2026-12-26
 ---
 
 # About

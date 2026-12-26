@@ -23,17 +23,44 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Pixel art map. A road goes past a university, a radio mast, a satellite, an office tower and a concert stage, and ends at a shop with parcels at the door and a motorbike.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#f3f5f4" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0f1e22" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f3f5f4" media="(prefers-color-scheme: light)" data-for="light">
+<meta name="theme-color" content="#0f1e22" media="(prefers-color-scheme: dark)" data-for="dark">
+<script>try { if (localStorage.theme) document.documentElement.dataset.theme = localStorage.theme; } catch {}</script>
 <link rel="icon" href="/icon.png" type="image/png">
 <link rel="preload" href="/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/jersey10.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/style.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"AboutPage","name":"About","url":"https://agvergara.github.io/about","inLanguage":"en","dateModified":"2026-12-24","isPartOf":{"@type":"WebSite","@id":"https://agvergara.github.io/#website","name":"Antonio Gómez Vergara","url":"https://agvergara.github.io/","inLanguage":["en","es"]},"about":{"@type":"Person","@id":"https://agvergara.github.io/#person","name":"Antonio Gómez Vergara","alternateName":"Antonio Gomez Vergara","url":"https://agvergara.github.io/","description":"Backend and AI engineer in Madrid. Python, Kotlin, TypeScript and AWS. Previously Staff Engineer at Eventbrite.","jobTitle":"Senior Software Engineer","worksFor":{"@type":"Organization","name":"Reveni"},"alumniOf":{"@type":"CollegeOrUniversity","name":"Universidad Rey Juan Carlos"},"address":{"@type":"PostalAddress","addressLocality":"Madrid","addressCountry":"ES"},"knowsLanguage":["es","en"],"knowsAbout":["Python","Kotlin","TypeScript","AWS","Backend","Machine learning"],"sameAs":["https://www.linkedin.com/in/antoniogvergara/","https://github.com/agvergara"]}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"AboutPage","name":"About","url":"https://agvergara.github.io/about","inLanguage":"en","dateModified":"2026-12-26","isPartOf":{"@type":"WebSite","@id":"https://agvergara.github.io/#website","name":"Antonio Gómez Vergara","url":"https://agvergara.github.io/","inLanguage":["en","es"]},"about":{"@type":"Person","@id":"https://agvergara.github.io/#person","name":"Antonio Gómez Vergara","alternateName":"Antonio Gomez Vergara","url":"https://agvergara.github.io/","description":"Backend and AI engineer in Madrid. Python, Kotlin, TypeScript and AWS. Previously Staff Engineer at Eventbrite.","jobTitle":"Senior Software Engineer","worksFor":{"@type":"Organization","name":"Reveni"},"alumniOf":{"@type":"CollegeOrUniversity","name":"Universidad Rey Juan Carlos"},"address":{"@type":"PostalAddress","addressLocality":"Madrid","addressCountry":"ES"},"knowsLanguage":["es","en"],"knowsAbout":["Python","Kotlin","TypeScript","AWS","Backend","Machine learning"],"sameAs":["https://www.linkedin.com/in/antoniogvergara/","https://github.com/agvergara"]}}</script>
 </head>
 <body>
 <a class="skip" href="#content">Skip to content</a>
-<header class="wrap"><nav aria-label="Main"><a href="/">Home</a><a href="/about" aria-current="page">About</a><a href="/contact">Contact</a><a class="lang" href="/es/sobre-mi" lang="es" hreflang="es">Español</a></nav></header>
+<header class="wrap"><nav aria-label="Main"><a href="/">Home</a><a href="/about" aria-current="page">About</a><a href="/contact">Contact</a><span class="tools"><a href="/es/sobre-mi" lang="es" hreflang="es">Español</a><button class="sky" type="button" aria-label="Dark mode" hidden></button></span></nav></header>
+<script>{
+  const root = document.documentElement;
+  const button = document.querySelector('.sky');
+  const system = matchMedia('(prefers-color-scheme: dark)');
+  const isDark = () => (root.dataset.theme ?? (system.matches ? 'dark' : 'light')) === 'dark';
+  const paint = () => {
+    button.setAttribute('aria-pressed', isDark());
+    for (const meta of document.querySelectorAll('meta[data-for]'))
+      meta.media = root.dataset.theme ? (meta.dataset.for === root.dataset.theme ? 'all' : 'not all') : `(prefers-color-scheme: ${meta.dataset.for})`;
+  };
+  button.addEventListener('click', () => {
+    const next = isDark() ? 'light' : 'dark';
+    // Picking what the device already uses goes back to following it.
+    if ((next === 'dark') === system.matches) delete root.dataset.theme;
+    else root.dataset.theme = next;
+    try {
+      if (root.dataset.theme) localStorage.theme = next;
+      else localStorage.removeItem('theme');
+    } catch {}
+    paint();
+  });
+  system.addEventListener('change', paint);
+  button.hidden = false;
+  paint();
+}
+</script>
 <main id="content" class="wrap">
 <article class="page"><h1>About</h1><div class="prose"><p>I build backend services and the AWS infrastructure under them. At Eventbrite I went from Software Engineer I to Staff in four years, leading projects across teams from the first vague problem to the rollout. Since October 2026 I work on backend and AI at Reveni.</p><p>I trained as a telecommunications engineer, so I started out in networks and in software for testing satellites. Machine learning got in through curiosity and never left.</p><p>These days I like finding out how far a coding agent gets when you fence it in with tests, reviews and metrics instead of trusting it.</p><p>I have a big board game collection and I play D&amp;D, so my career had to be a map. That is also where Dungeon Soundboard comes from. The hunt for a motorbike ended up as BikeBot. Most of my side projects start like that: something annoys me or makes me curious, and I would rather automate it than do it by hand.</p></div><p class="after"><a href="/">Back to the map</a></p></article>
 </main>

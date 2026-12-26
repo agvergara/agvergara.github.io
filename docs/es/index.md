@@ -3,7 +3,7 @@ title: "Antonio Gómez Vergara, Senior Software Engineer"
 description: "Ingeniero backend y de IA en Madrid. Python, Kotlin, TypeScript y AWS. Antes, Staff Engineer en Eventbrite."
 url: https://agvergara.github.io/es/
 lang: es
-updated: 2026-12-24
+updated: 2026-12-26
 ---
 
 # Antonio Gómez Vergara

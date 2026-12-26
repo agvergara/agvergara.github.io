@@ -23,19 +23,46 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Pixel art map. A road goes past a university, a radio mast, a satellite, an office tower and a concert stage, and ends at a shop with parcels at the door and a motorbike.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#f3f5f4" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0f1e22" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f3f5f4" media="(prefers-color-scheme: light)" data-for="light">
+<meta name="theme-color" content="#0f1e22" media="(prefers-color-scheme: dark)" data-for="dark">
+<script>try { if (localStorage.theme) document.documentElement.dataset.theme = localStorage.theme; } catch {}</script>
 <link rel="icon" href="/icon.png" type="image/png">
 <link rel="preload" href="/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/jersey10.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/style.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Privacy","url":"https://agvergara.github.io/privacy","inLanguage":"en","dateModified":"2026-12-24","isPartOf":{"@type":"WebSite","@id":"https://agvergara.github.io/#website","name":"Antonio Gómez Vergara","url":"https://agvergara.github.io/","inLanguage":["en","es"]},"about":{"@type":"Person","@id":"https://agvergara.github.io/#person","name":"Antonio Gómez Vergara","alternateName":"Antonio Gomez Vergara","url":"https://agvergara.github.io/","description":"Backend and AI engineer in Madrid. Python, Kotlin, TypeScript and AWS. Previously Staff Engineer at Eventbrite.","jobTitle":"Senior Software Engineer","worksFor":{"@type":"Organization","name":"Reveni"},"alumniOf":{"@type":"CollegeOrUniversity","name":"Universidad Rey Juan Carlos"},"address":{"@type":"PostalAddress","addressLocality":"Madrid","addressCountry":"ES"},"knowsLanguage":["es","en"],"knowsAbout":["Python","Kotlin","TypeScript","AWS","Backend","Machine learning"],"sameAs":["https://www.linkedin.com/in/antoniogvergara/","https://github.com/agvergara"]}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Privacy","url":"https://agvergara.github.io/privacy","inLanguage":"en","dateModified":"2026-12-26","isPartOf":{"@type":"WebSite","@id":"https://agvergara.github.io/#website","name":"Antonio Gómez Vergara","url":"https://agvergara.github.io/","inLanguage":["en","es"]},"about":{"@type":"Person","@id":"https://agvergara.github.io/#person","name":"Antonio Gómez Vergara","alternateName":"Antonio Gomez Vergara","url":"https://agvergara.github.io/","description":"Backend and AI engineer in Madrid. Python, Kotlin, TypeScript and AWS. Previously Staff Engineer at Eventbrite.","jobTitle":"Senior Software Engineer","worksFor":{"@type":"Organization","name":"Reveni"},"alumniOf":{"@type":"CollegeOrUniversity","name":"Universidad Rey Juan Carlos"},"address":{"@type":"PostalAddress","addressLocality":"Madrid","addressCountry":"ES"},"knowsLanguage":["es","en"],"knowsAbout":["Python","Kotlin","TypeScript","AWS","Backend","Machine learning"],"sameAs":["https://www.linkedin.com/in/antoniogvergara/","https://github.com/agvergara"]}}</script>
 </head>
 <body>
 <a class="skip" href="#content">Skip to content</a>
-<header class="wrap"><nav aria-label="Main"><a href="/">Home</a><a href="/about">About</a><a href="/contact">Contact</a><a class="lang" href="/es/privacidad" lang="es" hreflang="es">Español</a></nav></header>
+<header class="wrap"><nav aria-label="Main"><a href="/">Home</a><a href="/about">About</a><a href="/contact">Contact</a><span class="tools"><a href="/es/privacidad" lang="es" hreflang="es">Español</a><button class="sky" type="button" aria-label="Dark mode" hidden></button></span></nav></header>
+<script>{
+  const root = document.documentElement;
+  const button = document.querySelector('.sky');
+  const system = matchMedia('(prefers-color-scheme: dark)');
+  const isDark = () => (root.dataset.theme ?? (system.matches ? 'dark' : 'light')) === 'dark';
+  const paint = () => {
+    button.setAttribute('aria-pressed', isDark());
+    for (const meta of document.querySelectorAll('meta[data-for]'))
+      meta.media = root.dataset.theme ? (meta.dataset.for === root.dataset.theme ? 'all' : 'not all') : `(prefers-color-scheme: ${meta.dataset.for})`;
+  };
+  button.addEventListener('click', () => {
+    const next = isDark() ? 'light' : 'dark';
+    // Picking what the device already uses goes back to following it.
+    if ((next === 'dark') === system.matches) delete root.dataset.theme;
+    else root.dataset.theme = next;
+    try {
+      if (root.dataset.theme) localStorage.theme = next;
+      else localStorage.removeItem('theme');
+    } catch {}
+    paint();
+  });
+  system.addEventListener('change', paint);
+  button.hidden = false;
+  paint();
+}
+</script>
 <main id="content" class="wrap">
-<article class="page"><h1>Privacy</h1><div class="prose"><p>This site collects nothing about you. It has no cookies, no analytics, no ads, no forms and no accounts. The font and every image are served from this same address, so opening a page does not tell any other company that you were here.</p><p>It is hosted on GitHub Pages. Like any web server, GitHub receives your IP address when you load a page and may keep it for a while for security reasons. I have no access to those records. You can read how they treat them in the <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub privacy statement</a>.</p><p>The links to LinkedIn, GitHub and my projects take you to other sites, with their own rules.</p></div><p class="after"><a href="/">Back to the map</a></p></article>
+<article class="page"><h1>Privacy</h1><div class="prose"><p>This site collects nothing about you. It has no cookies, no analytics, no ads, no forms and no accounts. The font and every image are served from this same address, so opening a page does not tell any other company that you were here. If you switch between day and night, your browser remembers it on your device and nobody else sees it.</p><p>It is hosted on GitHub Pages. Like any web server, GitHub receives your IP address when you load a page and may keep it for a while for security reasons. I have no access to those records. You can read how they treat them in the <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub privacy statement</a>.</p><p>The links to LinkedIn, GitHub and my projects take you to other sites, with their own rules.</p></div><p class="after"><a href="/">Back to the map</a></p></article>
 </main>
 <footer class="wrap"><ul>
 <li><a href="https://www.linkedin.com/in/antoniogvergara/">LinkedIn</a></li>

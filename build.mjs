@@ -1,5 +1,5 @@
 import { createHash } from 'node:crypto';
-import { copyFileSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
+import { copyFileSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import * as c from './src/content.mjs';
 import * as art from './src/map.mjs';
@@ -13,6 +13,7 @@ const PATHS = {
   privacy: { en: '/privacy', es: '/es/privacidad' },
 };
 const { site, ui } = c;
+const theme = readFileSync('src/theme.js', 'utf8');
 
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
 const rich = (s) => esc(s).replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2">$1</a>');
@@ -61,8 +62,9 @@ ${alternates}
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="${esc(ui.mapAlt[l])}">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#f3f5f4" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0f1e22" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f3f5f4" media="(prefers-color-scheme: light)" data-for="light">
+<meta name="theme-color" content="#0f1e22" media="(prefers-color-scheme: dark)" data-for="dark">
+<script>try { if (localStorage.theme) document.documentElement.dataset.theme = localStorage.theme; } catch {}</script>
 <link rel="icon" href="/icon.png" type="image/png">
 <link rel="preload" href="/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/jersey10.woff2" as="font" type="font/woff2" crossorigin>
@@ -71,7 +73,8 @@ ${data ? `<script type="application/ld+json">${JSON.stringify(data)}</script>` :
 </head>
 <body>
 <a class="skip" href="#content">${ui.skip[l]}</a>
-<header class="wrap"><nav aria-label="${l === 'en' ? 'Main' : 'Principal'}">${nav.join('')}<a class="lang" href="${PATHS[key]?.[other] ?? PATHS.home[other]}" lang="${other}" hreflang="${other}">${ui.other[l]}</a></nav></header>
+<header class="wrap"><nav aria-label="${l === 'en' ? 'Main' : 'Principal'}">${nav.join('')}<span class="tools"><a href="${PATHS[key]?.[other] ?? PATHS.home[other]}" lang="${other}" hreflang="${other}">${ui.other[l]}</a><button class="sky" type="button" aria-label="${ui.dark[l]}" hidden></button></span></nav></header>
+<script>${theme}</script>
 <main id="content" class="wrap">
 ${body}
 </main>
@@ -89,7 +92,7 @@ ${PATHS[key] ? `<li><a href="${md(path)}">${ui.markdown[l]}</a></li>` : ''}
 const spot = ({ x, y }) => `style="--x:${x};--y:${y}"`;
 const view = (id) => `<span class="view" ${spot(art.PLACES[id])}></span>`;
 const map = (l) => `<div class="map" role="group" aria-label="${ui.mapLabel[l]}">
-<picture><source srcset="/map-night.png" media="(prefers-color-scheme: dark)"><img src="/map-day.png" width="${art.WIDTH}" height="${art.HEIGHT}" alt="${esc(ui.mapAlt[l])}"></picture>
+${['day', 'night'].map((x) => `<img class="by-${x}" src="/map-${x}.png" width="${art.WIDTH}" height="${art.HEIGHT}" alt="${esc(ui.mapAlt[l])}">`).join('')}
 ${Object.entries(art.PLACES).map(([id, p]) => `<a href="#${id}" ${spot(p)}><b>${p.name} <span>${p.year}</span></b></a>`).join('\n')}
 <div class="rider"></div>
 </div>`;
@@ -345,5 +348,8 @@ write('map-day.png', world.png(art.day));
 write('map-night.png', world.png(art.night));
 write('rider.png', art.rider().png(art.day));
 write('icon.png', art.icon().png(art.day, 16));
-for (const f of ['style.css', 'archivo.woff2', 'jersey10.woff2', 'fonts-LICENSE.txt', 'og-en.png', 'og-es.png']) copyFileSync(`src/${f}`, `${OUT}/${f}`);
+write('sky.png', art.sky().png(art.day));
+const css = readFileSync('src/style.css', 'utf8');
+write('style.css', css.replace(/:root\[data-theme='dark'\] \{[^}]+\}/, (dark) => `${dark}\n\n@media (prefers-color-scheme: dark) {\n${dark.replace("[data-theme='dark']", ':not([data-theme])')}\n}`));
+for (const f of ['archivo.woff2', 'jersey10.woff2', 'fonts-LICENSE.txt', 'og-en.png', 'og-es.png']) copyFileSync(`src/${f}`, `${OUT}/${f}`);
 console.log(`${written.length} files in ${OUT}/`);

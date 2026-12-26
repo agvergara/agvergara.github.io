@@ -3,7 +3,7 @@ title: "Contact | Antonio Gómez Vergara"
 description: "The best way to reach me is LinkedIn. Send me a message there, in Spanish or in English, and tell me what it is about in the first line."
 url: https://agvergara.github.io/contact
 lang: en
-updated: 2026-12-24
+updated: 2026-12-26
 ---
 
 # Contact

@@ -2,7 +2,7 @@
 const t = (en, es) => ({ en, es });
 
 export const site = 'https://agvergara.github.io';
-export const updated = '2026-12-24';
+export const updated = '2026-12-26';
 export const name = 'Antonio Gómez Vergara';
 export const links = {
   github: 'https://github.com/agvergara',
@@ -231,6 +231,7 @@ export const ui = {
   code: t('Source code', 'Código'),
   other: t('Español', 'English'),
   home: t('Home', 'Inicio'),
+  dark: t('Dark mode', 'Modo oscuro'),
   back: t('Back to the map', 'Volver al mapa'),
   markdown: t('This page in Markdown', 'Esta página en Markdown'),
 };
@@ -264,8 +265,8 @@ export const pages = {
     title: t('Privacy', 'Privacidad'),
     body: [
       t(
-        'This site collects nothing about you. It has no cookies, no analytics, no ads, no forms and no accounts. The font and every image are served from this same address, so opening a page does not tell any other company that you were here.',
-        'Esta web no recoge nada sobre ti. No tiene cookies, analítica, anuncios, formularios ni cuentas. La letra y todas las imágenes salen de esta misma dirección, así que abrir una página no le cuenta a ninguna otra empresa que has estado aquí.',
+        'This site collects nothing about you. It has no cookies, no analytics, no ads, no forms and no accounts. The font and every image are served from this same address, so opening a page does not tell any other company that you were here. If you switch between day and night, your browser remembers it on your device and nobody else sees it.',
+        'Esta web no recoge nada sobre ti. No tiene cookies, analítica, anuncios, formularios ni cuentas. La letra y todas las imágenes salen de esta misma dirección, así que abrir una página no le cuenta a ninguna otra empresa que has estado aquí. Si cambias entre día y noche, tu navegador lo recuerda en tu dispositivo y no lo ve nadie más.',
       ),
       t(
         'It is hosted on GitHub Pages. Like any web server, GitHub receives your IP address when you load a page and may keep it for a while for security reasons. I have no access to those records. You can read how they treat them in the [GitHub privacy statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement).',
