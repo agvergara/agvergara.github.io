@@ -12,6 +12,6 @@ Hago servicios de backend y la infraestructura de AWS que llevan debajo. En Even
 
 Soy ingeniero de telecomunicación, así que empecé entre redes y software para probar satélites. El machine learning entró por curiosidad y ya no se fue.
 
-Ahora me divierte ver hasta dónde llega un agente que programa cuando lo rodeas de pruebas, revisiones y métricas en lugar de fiarte de él.
+Hoy el modelo es la parte fácil. Lo que me engancha es el harness que lleva alrededor: el contexto justo, tools con permisos acotados, evals que cazan regresiones y trazas que explican por qué algo ha fallado. Ahí es donde un agente deja de ser una demo.
 
 Tengo una colección grande de juegos de mesa y juego a D&D, así que mi carrera tenía que ser un mapa. De ahí sale también Dungeon Soundboard. La búsqueda de una moto acabó siendo BikeBot. Casi todos mis proyectos empiezan así: algo me molesta o me da curiosidad, y prefiero automatizarlo a hacerlo a mano.

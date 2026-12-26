@@ -12,8 +12,8 @@ export const links = {
 export const intro = {
   role: t('Senior Software Engineer at Reveni', 'Senior Software Engineer en Reveni'),
   lead: t(
-    'Backend engineer who ends up owning the infrastructure, the frontend and the pager too.',
-    'Ingeniero backend que acaba llevando también la infraestructura, el front y las guardias.',
+    'Backend and AI engineer. I turn non-deterministic models into software you can rely on.',
+    'Ingeniero backend y de IA. Convierto modelos no deterministas en software del que te puedes fiar.',
   ),
   description: t(
     'Backend and AI engineer in Madrid. Python, Kotlin, TypeScript and AWS. Previously Staff Engineer at Eventbrite.',
@@ -32,8 +32,8 @@ export const about = [
     'Soy ingeniero de telecomunicación, así que empecé entre redes y software para probar satélites. El machine learning entró por curiosidad y ya no se fue.',
   ),
   t(
-    'These days I like finding out how far a coding agent gets when you fence it in with tests, reviews and metrics instead of trusting it.',
-    'Ahora me divierte ver hasta dónde llega un agente que programa cuando lo rodeas de pruebas, revisiones y métricas en lugar de fiarte de él.',
+    'These days the model is the easy part. What hooks me is the harness around it: just enough context, tools with scoped permissions, evals that catch regressions and traces that explain why something failed. That is where an agent stops being a demo.',
+    'Hoy el modelo es la parte fácil. Lo que me engancha es el harness que lleva alrededor: el contexto justo, tools con permisos acotados, evals que cazan regresiones y trazas que explican por qué algo ha fallado. Ahí es donde un agente deja de ser una demo.',
   ),
 ];
 
@@ -50,7 +50,22 @@ export const jobs = [
     company: 'Reveni',
     role: t('Senior Software Engineer', 'Senior Software Engineer'),
     dates: t('Oct 2026 to now', 'Oct 2026, hasta hoy'),
-    points: [t('Backend and AI engineering at a fintech for online shop returns.', 'Backend e IA en una fintech de devoluciones para tiendas online.')],
+    points: [
+      t('Backend and AI engineering at a fintech for online shop returns.', 'Backend e IA en una fintech de devoluciones para tiendas online.'),
+      t(
+        'Code review guardrails in Soporti, Reveni’s open source AI assistant: Jev, a judge model with a confidence threshold, answers risk questions about each pull request and clears the low-risk ones.',
+        'Guardrails para la revisión de código en Soporti, el asistente de IA open source de Reveni: Jev, un modelo juez con umbral de confianza, contesta preguntas de riesgo sobre cada PR y da el visto bueno a las que no tienen peligro.',
+      ),
+      t(
+        'So much for the review bottleneck: within weeks of going live they were approving close to half of the backend pull requests, and the first approval now tends to come in minutes, not the next day.',
+        'Adiós al cuello de botella de las revisiones: a las pocas semanas de activarlos ya aprobaban cerca de la mitad de las PR de backend, y la primera aprobación suele llegar en minutos y no al día siguiente.',
+      ),
+      t(
+        'Spec-driven development with Claude Code: subagents that plan, code, test and review in parallel, with quality gates and a human in the loop.',
+        'Desarrollo spec-driven con Claude Code: subagentes que planifican, programan, prueban y revisan en paralelo, con quality gates y human in the loop.',
+      ),
+    ],
+    link: ['https://github.com/reveni-io/soporti', t('See Soporti on GitHub', 'Ver Soporti en GitHub')],
   },
   {
     id: 'eventbrite',

@@ -11,6 +11,12 @@
   font-display: swap;
 }
 
+@font-face {
+  font-family: 'Jersey 20';
+  src: url(jersey20.woff2) format('woff2');
+  font-display: swap;
+}
+
 :root {
   color-scheme: light dark;
   --bg: #f3f5f4;
@@ -22,6 +28,11 @@
   --by-day: block;
   --by-night: none;
   --sky: 0;
+  --sign: #80532e;
+  --sign-light: #b17a45;
+  --sign-dark: #5e3b22;
+  --sign-ink: #fffaf0;
+  --sign-year: #ffdf86;
   --accent: #b5351d;
   --on-accent: #fff;
 }
@@ -40,6 +51,11 @@
   --by-day: none;
   --by-night: block;
   --sky: -28px;
+  --sign: #46363d;
+  --sign-light: #66505a;
+  --sign-dark: #2f262f;
+  --sign-ink: #f0e8d6;
+  --sign-year: #ffd76a;
   --accent: #ff8a6e;
   --on-accent: #14282c;
 }
@@ -108,20 +124,28 @@ figcaption { position: relative; margin-top: 18px; font-size: 0.9375rem; color: 
   align-items: end;
   justify-content: center;
   width: calc(90 * 100cqw / 320);
-  height: calc(94 * 100cqw / 320);
+  height: calc(92 * 100cqw / 320);
   text-decoration: none;
 }
 .map b {
-  padding: 0 5px 1px;
-  background: #fbf8ef;
-  box-shadow: 0 -2px #22303a, 0 2px #22303a, -2px 0 #22303a, 2px 0 #22303a;
-  color: #22303a;
-  font: 400 clamp(15px, 3.3cqw, 21px) / 1.05 Jersey, monospace;
+  position: relative;
+  padding: 4px 8px;
+  background: var(--sign);
+  box-shadow: inset 0 2px var(--sign-light), inset 0 -2px var(--sign-dark), 0 -2px #22303a, 0 2px #22303a, -2px 0 #22303a, 2px 0 #22303a;
+  color: var(--sign-ink);
+  font: 400 clamp(15px, 3.125cqw, 20px) / 1 'Jersey 20', monospace;
   white-space: nowrap;
 }
-.map a:hover b, .map a:focus-visible b { background: #b5351d; color: #fff; }
+.map b::after { content: ''; position: absolute; top: calc(100% + 2px); left: 14px; right: 14px; height: 6px; background: linear-gradient(90deg, var(--sign-dark) 4px, transparent 4px calc(100% - 4px), var(--sign-dark) calc(100% - 4px)); }
+.map b span { color: var(--sign-year); }
+.map a:hover b, .map a:focus-visible b { background: #b5351d; }
+.map a:hover b span, .map a:focus-visible b span { color: inherit; }
 .map a:focus-visible { outline-color: #fbf8ef; outline-offset: -3px; }
-@container (max-width: 340px) { .map b span { display: none; } }
+@container (max-width: 480px) {
+  .map a { height: calc(98 * 100cqw / 320); }
+  .map b { padding: 2px 5px; font-size: 14px; }
+  .map b::after, .map b span { display: none; }
+}
 
 .rider {
   --u: calc(100cqw / 320);

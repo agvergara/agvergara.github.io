@@ -7,4 +7,4 @@ My personal site: <https://agvergara.github.io>
 - `src/style.css`: the styles. `src/theme.js`: the day and night button.
 - `docs/`: what GitHub Pages serves. Do not edit it, run `node build.mjs`.
 
-It has no dependencies: Node 20 or later is enough. The fonts are [Archivo](https://github.com/Omnibus-Type/Archivo) and [Jersey 10](https://github.com/scfried/soft-type-jersey), under the SIL Open Font License.
+It has no dependencies: Node 20 or later is enough. The fonts are [Archivo](https://github.com/Omnibus-Type/Archivo) and [Jersey 10 and 20](https://github.com/scfried/soft-type-jersey), under the SIL Open Font License.

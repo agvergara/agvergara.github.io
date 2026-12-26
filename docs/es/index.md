@@ -10,7 +10,7 @@ updated: 2026-12-26
 
 Senior Software Engineer en Reveni. Madrid, España.
 
-Ingeniero backend que acaba llevando también la infraestructura, el front y las guardias.
+Ingeniero backend y de IA. Convierto modelos no deterministas en software del que te puedes fiar.
 
 - [LinkedIn](https://www.linkedin.com/in/antoniogvergara/)
 - [GitHub](https://github.com/agvergara)
@@ -21,7 +21,7 @@ Hago servicios de backend y la infraestructura de AWS que llevan debajo. En Even
 
 Soy ingeniero de telecomunicación, así que empecé entre redes y software para probar satélites. El machine learning entró por curiosidad y ya no se fue.
 
-Ahora me divierte ver hasta dónde llega un agente que programa cuando lo rodeas de pruebas, revisiones y métricas en lugar de fiarte de él.
+Hoy el modelo es la parte fácil. Lo que me engancha es el harness que lleva alrededor: el contexto justo, tools con permisos acotados, evals que cazan regresiones y trazas que explican por qué algo ha fallado. Ahí es donde un agente deja de ser una demo.
 
 ## Experiencia
 
@@ -30,6 +30,10 @@ Ahora me divierte ver hasta dónde llega un agente que programa cuando lo rodeas
 Senior Software Engineer. Oct 2026, hasta hoy.
 
 - Backend e IA en una fintech de devoluciones para tiendas online.
+- Guardrails para la revisión de código en Soporti, el asistente de IA open source de Reveni: Jev, un modelo juez con umbral de confianza, contesta preguntas de riesgo sobre cada PR y da el visto bueno a las que no tienen peligro.
+- Adiós al cuello de botella de las revisiones: a las pocas semanas de activarlos ya aprobaban cerca de la mitad de las PR de backend, y la primera aprobación suele llegar en minutos y no al día siguiente.
+- Desarrollo spec-driven con Claude Code: subagentes que planifican, programan, prueban y revisan en paralelo, con quality gates y human in the loop.
+- [Ver Soporti en GitHub](https://github.com/reveni-io/soporti)
 
 ### Eventbrite
 

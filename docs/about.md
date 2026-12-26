@@ -12,6 +12,6 @@ I build backend services and the AWS infrastructure under them. At Eventbrite I 
 
 I trained as a telecommunications engineer, so I started out in networks and in software for testing satellites. Machine learning got in through curiosity and never left.
 
-These days I like finding out how far a coding agent gets when you fence it in with tests, reviews and metrics instead of trusting it.
+These days the model is the easy part. What hooks me is the harness around it: just enough context, tools with scoped permissions, evals that catch regressions and traces that explain why something failed. That is where an agent stops being a demo.
 
 I have a big board game collection and I play D&D, so my career had to be a map. That is also where Dungeon Soundboard comes from. The hunt for a motorbike ended up as BikeBot. Most of my side projects start like that: something annoys me or makes me curious, and I would rather automate it than do it by hand.

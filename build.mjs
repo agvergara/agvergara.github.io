@@ -351,5 +351,5 @@ write('icon.png', art.icon().png(art.day, 16));
 write('sky.png', art.sky().png(art.day));
 const css = readFileSync('src/style.css', 'utf8');
 write('style.css', css.replace(/:root\[data-theme='dark'\] \{[^}]+\}/, (dark) => `${dark}\n\n@media (prefers-color-scheme: dark) {\n${dark.replace("[data-theme='dark']", ':not([data-theme])')}\n}`));
-for (const f of ['archivo.woff2', 'jersey10.woff2', 'fonts-LICENSE.txt', 'og-en.png', 'og-es.png']) copyFileSync(`src/${f}`, `${OUT}/${f}`);
+for (const f of ['archivo.woff2', 'jersey10.woff2', 'jersey20.woff2', 'fonts-LICENSE.txt', 'og-en.png', 'og-es.png']) copyFileSync(`src/${f}`, `${OUT}/${f}`);
 console.log(`${written.length} files in ${OUT}/`);
