@@ -206,12 +206,13 @@ section > h2 { margin-bottom: 32px; }
 .view { flex: none; width: 80px; height: 72px; margin: 3px; background: var(--map) calc((40 - var(--x)) * 1px) calc((68 - var(--y)) * 1px) / 320px 256px; box-shadow: 0 -3px var(--edge), 0 3px var(--edge), -3px 0 var(--edge), 3px 0 var(--edge); image-rendering: pixelated; }
 .who p { color: var(--soft); }
 
-.track { display: grid; grid-template-columns: repeat(4, 1fr); max-width: 560px; margin: 20px 0 0; padding: 0; list-style: none; }
+.track { display: grid; grid-template-columns: repeat(4, minmax(max-content, 1fr)) auto; max-width: 560px; margin: 20px 0 0; padding: 0; list-style: none; }
 .row .track { padding: 0; }
 .row .track li { position: relative; margin: 0; padding: 22px 8px 0 0; font-weight: 650; line-height: 1.3; }
 .track li::before { content: ''; position: absolute; top: 5px; left: 0; right: 0; height: 4px; background: var(--line); }
-.track li:last-child::before { right: calc(100% - 14px); }
 .track li::after { content: ''; position: absolute; top: 0; left: 0; width: 14px; height: 14px; background: var(--accent); }
+.track .end::before { display: none; }
+.track .end::after { width: 4px; background: var(--soft); }
 .track span { display: block; font-weight: 400; color: var(--soft); font-variant-numeric: tabular-nums; }
 
 .facts { display: grid; margin: 0; }

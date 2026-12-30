@@ -127,7 +127,7 @@ function home(l) {
     (j) => `<li class="row" id="${j.id}">
 <p class="side-note">${j.dates[l]}</p>
 <div><div class="who">${view(j.id)}<div><h3>${j.company}</h3><p>${j.role[l]}</p></div></div>
-${j.steps ? `<ol class="track">${j.steps.map(([y, s]) => `<li><span>${y}</span>${s}</li>`).join('')}</ol>` : ''}
+${j.steps ? `<ol class="track">${j.steps.map(([y, s]) => `<li><span>${y}</span>${s}</li>`).join('')}<li class="end"><span>${j.end}</span></li></ol>` : ''}
 <ul>${j.points.map((p) => `<li>${rich(p[l])}</li>`).join('')}</ul>
 ${j.link ? `<p class="more"><a href="${j.link[0]}">${j.link[1][l]}</a></p>` : ''}</div>
 </li>`,

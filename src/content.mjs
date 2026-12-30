@@ -112,6 +112,7 @@ export const jobs = [
       [2022, 'Senior'],
       [2024, 'Staff'],
     ],
+    end: 2026,
     points: [
       t(
         'Led the rebuild of Guestlists, the feature organisers use to invite people to their events, from deprecated code to an independent service. Seven months, coordinating the work across five teams, from the backend to React and Android.',
